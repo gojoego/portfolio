@@ -55,7 +55,7 @@ Spring Boot Application
 - Minimal dependencies and infrastructure.
 - Secure configuration and least-privilege database access.
 
-## Project Structure
+## Planned Project Structure
 
 ```text
 portfolio/
@@ -75,8 +75,6 @@ portfolio/
 ├── .gitignore
 ├── AGENTS.md
 ├── LICENSE
-├── mvnw
-├── mvnw.cmd
 ├── pom.xml
 └── README.md
 ```
@@ -85,9 +83,14 @@ portfolio/
 
 - Java 21 JDK
 - Git
-- Docker (for containerized development and integration testing)
+- Maven (the Maven Wrapper is a separate setup task)
 
-Maven is managed through the included Maven Wrapper.
+On macOS, check that Maven uses the Java 21 JDK. If needed, set `JAVA_HOME` for the current shell.
+
+```bash
+export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+mvn -version
+```
 
 ## Local Development
 
@@ -101,19 +104,19 @@ cd portfolio
 Run the application:
 
 ```bash
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
 
 Run tests:
 
 ```bash
-./mvnw test
+mvn test
 ```
 
 Build and verify:
 
 ```bash
-./mvnw clean verify
+mvn clean verify
 ```
 
 Application availability:
@@ -122,15 +125,19 @@ Application availability:
 http://localhost:8080
 ```
 
-Database configuration and environment variables will be documented as the database integration is implemented.
+The homepage is a placeholder. `GET /health` returns `UP` when the application responds. It does not check database connectivity.
 
 ## Configuration
 
-Application configuration is managed through Spring Boot configuration files and environment variables.
+By default the application starts without a database. To enable PostgreSQL, set
+`SPRING_PROFILES_ACTIVE=db` and supply `DB_URL` (a PostgreSQL JDBC URL),
+`DB_USERNAME`, and `DB_PASSWORD` through the environment before starting the app.
+See `src/main/resources/application.yml`. Flyway manages schema changes and Hibernate
+schema generation is disabled.
 
 Sensitive values must never be committed to source control.
 
-## Testing
+## Testing Strategy
 
 - JUnit for unit testing.
 - Spring Boot Test for application integration testing.
@@ -150,9 +157,7 @@ The planned production infrastructure includes:
 
 ## Development Status
 
-The application is currently in its initial repository setup phase.
-
-Implementation details and setup instructions will be updated as development progresses.
+The foundation includes a server-rendered homepage and a health endpoint. Portfolio content, entities, and database migrations are pending.
 
 ## License
 

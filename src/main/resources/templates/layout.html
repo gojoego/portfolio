@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" th:fragment="page(title, active, content)">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <title th:text="${title}"></title>
+</head>
+<body class="flex min-h-dvh flex-col">
+<header th:fragment="header(active)" class="border-b border-border">
+    <div class="page-container flex flex-wrap items-center justify-between gap-x-8 py-4 sm:py-6">
+        <span class="text-xl font-semibold tracking-tight">Joe Gallego</span>
+        <nav aria-label="Primary" class="flex flex-wrap items-center gap-x-6 text-sm font-medium sm:gap-x-9">
+            <a th:href="@{/}" th:aria-current="${active == 'home' ? 'page' : null}"
+               class="py-3 text-secondary no-underline hover:text-primary aria-[current=page]:text-accent-light aria-[current=page]:underline underline-offset-8">Home</a>
+            <a th:href="@{/#projects}" class="py-3 text-secondary no-underline hover:text-primary">Work</a>
+            <span class="text-secondary">About <small class="ml-1 rounded border border-border px-1.5 py-0.5">Soon</small></span>
+        </nav>
+    </div>
+</header>
+
+<main class="page-container flex flex-1 flex-col justify-center py-16">
+    <th:block th:replace="${content}"></th:block>
+</main>
+
+<footer th:fragment="footer" class="border-t border-border text-sm text-secondary">
+    <div class="page-container flex flex-wrap items-center justify-between gap-x-6 py-4 sm:py-6">
+        <span>© <span th:text="${#temporals.year(#temporals.createNow())}"></span> Joe Gallego</span>
+        <a class="py-3" href="https://github.com/gojoego">GitHub</a>
+    </div>
+</footer>
+</body>
+</html>

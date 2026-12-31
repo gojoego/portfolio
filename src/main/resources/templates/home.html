@@ -1,15 +1,12 @@
 <!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" th:href="@{/css/app.css}">
-    <title>gojoego LLC | Portfolio</title>
-</head>
+<html lang="en" th:replace="~{layout :: page('gojoego LLC | Portfolio', 'home', ~{::section})}">
 <body>
-<main class="page-container flex min-h-dvh flex-col justify-center gap-4 sm:gap-6">
+<section class="flex flex-col gap-4 sm:gap-6">
     <h1>gojoego LLC</h1>
-    <p class="flex items-center gap-3 text-secondary before:h-0.5 before:w-10 before:bg-accent-light">Portfolio coming soon.</p>
-</main>
+    <p id="projects" tabindex="-1"
+       class="flex items-center gap-3 text-secondary before:h-0.5 before:w-10 before:bg-accent-light">
+        Portfolio coming soon.
+    </p>
+</section>
 </body>
 </html>

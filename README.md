@@ -136,7 +136,7 @@ Application availability:
 http://localhost:8080
 ```
 
-The homepage is a placeholder. `GET /health` returns `UP` when the application responds. It does not check database connectivity.
+The homepage introduces Joe Gallego and links to two featured projects. `GET /health` returns `UP` when the application responds. It does not check database connectivity.
 
 ## Configuration
 
@@ -168,7 +168,7 @@ The planned production infrastructure includes:
 
 ## Development Status
 
-The foundation includes a server-rendered homepage and a health endpoint. Portfolio content, entities, and database migrations are pending.
+The foundation includes a server-rendered homepage and a health endpoint. Project detail pages, entities, and database migrations are pending.
 
 ## License
 

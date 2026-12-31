@@ -29,7 +29,8 @@ flowchart LR
 ```
 
 - `GET /` returns the view name `home`. Thymeleaf renders
-  [home.html](../src/main/resources/templates/home.html) as a placeholder page.
+  [home.html](../src/main/resources/templates/home.html) with an introduction and two
+  featured projects using the [shared layout](../src/main/resources/templates/layout.html).
   The browser loads `/css/app.css`, compiled separately by Tailwind CSS 4.3.5.
 - `GET /health` uses `@ResponseBody` to write `UP` directly. This checks HTTP
   responsiveness only. Neither route queries a database.
@@ -59,7 +60,7 @@ behavior below the root package. The remaining packages contain only
 | `model` | Entities and application data structures |
 | `exception` | Application exceptions and shared error handling |
 
-Portfolio content and persistent data are future work.
+Individual project pages and persistent data are future work.
 The current CI workflow runs tests and packages the JAR without deploying it.
 
 See the [development workflow](development-workflow.md) and

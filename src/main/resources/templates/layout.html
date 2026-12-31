@@ -1,8 +1,12 @@
 <!doctype html>
-<html lang="en" th:fragment="page(title, active, content)">
-<head th:fragment="head(title)">
+<html lang="en" class="motion-safe:scroll-smooth" th:fragment="page(title, description, active, content)">
+<head th:fragment="head(title, description)">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" th:content="${description}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" th:content="${title}">
+    <meta property="og:description" th:content="${description}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
     <title th:text="${title}"></title>
 </head>

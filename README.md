@@ -83,13 +83,13 @@ portfolio/
 
 - Java 21 JDK
 - Git
-- Maven (the Maven Wrapper is a separate setup task)
+- Node.js 24 and npm 11 for Tailwind CSS
 
 On macOS, check that Maven uses the Java 21 JDK. If needed, set `JAVA_HOME` for the current shell.
 
 ```bash
 export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
-mvn -version
+./mvnw -version
 ```
 
 ## Local Development
@@ -101,22 +101,33 @@ git clone https://github.com/gojoego/portfolio.git
 cd portfolio
 ```
 
+Install the locked frontend dependencies and compile the production stylesheet:
+
+```bash
+npm ci
+npm run build:css
+```
+
+Maven packages existing resources and does not run npm. Build CSS before
+starting or packaging the app. For live CSS edits, run `npm run watch:css`
+in a second terminal and follow the [development workflow](docs/development-workflow.md).
+
 Run the application:
 
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 Run tests:
 
 ```bash
-mvn test
+./mvnw test
 ```
 
 Build and verify:
 
 ```bash
-mvn clean verify
+./mvnw clean verify
 ```
 
 Application availability:

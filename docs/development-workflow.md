@@ -56,7 +56,7 @@ command to clean, compile, test, package and verify.
 
 The [JUnit suite](../src/test/java/com/gojoego/portfolio/PortfolioApplicationTests.java)
 loads the Spring Boot context with the `test` profile and uses MockMvc to check
-both routes. It does not verify PostgreSQL connectivity.
+the homepage, Moriah case study and health endpoint. It does not verify PostgreSQL connectivity.
 
 ### Optional PostgreSQL profile
 

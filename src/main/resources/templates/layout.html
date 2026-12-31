@@ -17,7 +17,8 @@
         <nav aria-label="Primary" class="flex flex-wrap items-center gap-x-6 text-sm font-medium sm:gap-x-9">
             <a th:href="@{/}" th:aria-current="${active == 'home' ? 'page' : null}"
                class="py-3 text-secondary no-underline hover:text-primary aria-[current=page]:text-accent-light aria-[current=page]:underline underline-offset-8">Home</a>
-            <a th:href="@{/#projects}" class="py-3 text-secondary no-underline hover:text-primary">Work</a>
+            <a th:href="@{/#projects}" th:aria-current="${active == 'work' ? 'true' : null}"
+               class="py-3 text-secondary no-underline hover:text-primary aria-[current=true]:text-accent-light aria-[current=true]:underline underline-offset-8">Work</a>
             <span class="text-secondary">About <small class="ml-1 rounded border border-border px-1.5 py-0.5">Soon</small></span>
         </nav>
     </div>

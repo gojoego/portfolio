@@ -17,13 +17,16 @@ Flyway 12.11.0 with PostgreSQL support, and PostgreSQL JDBC 42.7.15.
 
 [PortfolioApplication](../src/main/java/com/gojoego/portfolio/PortfolioApplication.java)
 starts Spring Boot. Spring MVC routes requests to
-[HomeController](../src/main/java/com/gojoego/portfolio/controller/HomeController.java).
+[HomeController](../src/main/java/com/gojoego/portfolio/controller/HomeController.java)
+and [ProjectController](../src/main/java/com/gojoego/portfolio/controller/ProjectController.java).
 
 ```mermaid
 flowchart LR
     Client --> MVC[Spring MVC]
     MVC --> Home[HomeController]
     Home -->|GET /| View[Thymeleaf]
+    MVC --> Project[ProjectController]
+    Project -->|GET /projects/moriah| View
     View --> HTML[HTML response]
     Home -->|GET /health| Text[Plain text UP]
 ```
@@ -32,8 +35,10 @@ flowchart LR
   [home.html](../src/main/resources/templates/home.html) with an introduction and two
   featured projects using the [shared layout](../src/main/resources/templates/layout.html).
   The browser loads `/css/app.css`, compiled separately by Tailwind CSS 4.3.5.
+- `GET /projects/moriah` renders the [Moriah case study](../src/main/resources/templates/projects/moriah.html)
+  with the same shared layout. The content lives in the template.
 - `GET /health` uses `@ResponseBody` to write `UP` directly. This checks HTTP
-  responsiveness only. Neither route queries a database.
+  responsiveness only. No route queries a database.
 
 ## Configuration and persistence
 
@@ -60,7 +65,7 @@ behavior below the root package. The remaining packages contain only
 | `model` | Entities and application data structures |
 | `exception` | Application exceptions and shared error handling |
 
-Individual project pages and persistent data are future work.
+Persistent data is future work.
 The current CI workflow runs tests and packages the JAR without deploying it.
 
 See the [development workflow](development-workflow.md) and

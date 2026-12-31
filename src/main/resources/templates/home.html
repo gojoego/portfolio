@@ -55,9 +55,12 @@
                 <li>Tailwind CSS</li>
                 <li>Neon</li>
             </ul>
-            <a href="https://dianagallego.com">
-                Visit Painting Gallery <span aria-hidden="true">↗</span>
-            </a>
+            <div class="flex flex-wrap items-center gap-x-5">
+                <a th:href="@{/projects/painting-gallery}">Read case study<span class="sr-only"> for Painting Gallery</span></a>
+                <a href="https://dianagallego.com" aria-label="Visit site for Painting Gallery">
+                    Visit site <span aria-hidden="true">↗</span>
+                </a>
+            </div>
         </article>
     </div>
 </section>

@@ -37,6 +37,7 @@ class PortfolioApplicationTests {
                 .andExpect(content().string(containsString("The Moriah Project")))
                 .andExpect(content().string(containsString("href=\"https://www.moriahproject.org\"")))
                 .andExpect(content().string(containsString("href=\"/projects/moriah\"")))
+                .andExpect(content().string(containsString("href=\"/projects/painting-gallery\"")))
                 .andExpect(content().string(containsString("Painting Gallery")))
                 .andExpect(content().string(containsString("href=\"https://dianagallego.com\"")));
     }
@@ -75,6 +76,35 @@ class PortfolioApplicationTests {
                 .andExpect(content().string(containsString("href=\"/#projects\"")))
                 .andExpect(content().string(containsString("Back to selected work")))
                 .andExpect(content().string(containsString("href=\"https://www.moriahproject.org\"")))
+                .andExpect(content().string(containsString("<footer")))
+                .andExpect(content().string(containsString("href=\"https://github.com/gojoego\"")));
+    }
+
+    @Test
+    void paintingGalleryCaseStudyRenders(@Autowired MockMvc mvc) throws Exception {
+        mvc.perform(get("/projects/painting-gallery"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("projects/painting-gallery"))
+                .andExpect(content().string(containsString("<title>Painting Gallery | Case Study | Joe Gallego</title>")))
+                .andExpect(content().string(containsString("A digital gallery and portfolio platform designed to showcase artwork"
+                        + " and provide an accessible browsing experience for an independent artist.")))
+                .andExpect(content().string(containsString("<h2>Project overview</h2>")))
+                .andExpect(content().string(containsString("<h2>Technical architecture</h2>")))
+                .andExpect(content().string(containsString("<h2>Engineering challenges</h2>")))
+                .andExpect(content().string(containsString("<h2>Demonstration</h2>")))
+                .andExpect(content().string(containsString("<h2>Lessons and future improvements</h2>")));
+    }
+
+    @Test
+    void paintingGalleryCaseStudyIncludesNavigationAndFooter(@Autowired MockMvc mvc) throws Exception {
+        mvc.perform(get("/projects/painting-gallery"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("<nav aria-label=\"Primary\"")))
+                .andExpect(content().string(containsString("href=\"/\"")))
+                .andExpect(content().string(containsString("href=\"/#projects\"")))
+                .andExpect(content().string(containsString("aria-current=\"true\"")))
+                .andExpect(content().string(containsString("Back to selected work")))
+                .andExpect(content().string(containsString("href=\"https://dianagallego.com\"")))
                 .andExpect(content().string(containsString("<footer")))
                 .andExpect(content().string(containsString("href=\"https://github.com/gojoego\"")));
     }

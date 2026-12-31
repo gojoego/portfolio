@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" th:replace="~{layout :: page(
+    'Painting Gallery | Case Study | Joe Gallego',
+    'How Painting Gallery handles private artwork uploads, publishing and responsive browsing for an independent artist.',
+    'work', ~{::article})}">
+<body>
+<article class="case-study">
+    <a th:href="@{/#projects}" class="inline-flex min-h-11 items-center gap-2 text-sm">
+        <span aria-hidden="true">←</span> Back to selected work
+    </a>
+    <header class="py-12 sm:py-20">
+        <p class="text-xs font-semibold tracking-[0.18em] text-accent-light">CASE STUDY</p>
+        <h1 class="mt-4 text-[clamp(2.5rem,7vw,5rem)] text-balance">Painting Gallery</h1>
+        <p class="mt-5 max-w-3xl text-lg text-pretty text-secondary sm:text-xl">
+            A digital gallery and portfolio platform designed to showcase artwork and provide an accessible browsing experience for an independent artist.
+        </p>
+        <a class="btn mt-8 gap-3 text-base" href="https://dianagallego.com">
+            Visit Painting Gallery <span aria-hidden="true">↗</span>
+        </a>
+    </header>
+
+    <section>
+        <h2>Project overview</h2>
+        <div>
+            <p>An artist needs room to prepare a new painting for publication. A visitor needs to
+                see the finished work and know whether it’s available. The gallery gives each a
+                different view of the same catalog.</p>
+            <p>The artist can save a draft, arrange photos, publish a painting or hide it again.
+                Visitors can browse published work and open a painting to see additional views,
+                its medium, dimensions and availability.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Technical architecture</h2>
+        <div>
+            <p>Publishing a painting changes who can see both its catalog entry and its photos.</p>
+            <dl class="divide-y divide-border rounded-xl border border-border bg-surface px-5 sm:px-7">
+                <div>
+                    <dt>Gallery interface</dt>
+                    <dd>The Next.js App Router renders React components written in TypeScript.
+                        A reusable painting card pairs each image with its caption. Tailwind CSS
+                        and custom CSS style the interface.</dd>
+                </div>
+                <div>
+                    <dt>Artist workspace</dt>
+                    <dd>Next.js Server Actions handle edits. The server obtains a Neon Auth token
+                        and checks artist privileges through the Neon Data API before saving changes.</dd>
+                </div>
+                <div>
+                    <dt>Catalog and storage</dt>
+                    <dd>Neon PostgreSQL stores painting details, visibility and ordered photo references.
+                        The image files live in a private Neon Object Storage bucket. A Next.js route
+                        retrieves them through the S3-compatible API.</dd>
+                </div>
+            </dl>
+            <h3>Testing and deployment</h3>
+            <p>Node.js tests cover public visibility and photo replacement. SQL tests exercise
+                PostgreSQL row-level security. GitHub Actions runs linting, type checks, the Node.js
+                tests and a production build.</p>
+            <p>The project supports Vercel and a separate, manually triggered Docker deployment
+                to Fly.io. Fly checks <code>/api/health</code> for a response. That check can pass
+                even when photos are unavailable, so the domain cutover plan also calls for
+                verifying HTTPS, sign-in and artwork delivery before retiring the previous host.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Engineering challenges</h2>
+        <div>
+            <h3>What keeps a draft photo private?</h3>
+            <p>A visitor could bookmark an image before the artist hides the painting. On each
+                request, the image route looks up the painting under the caller’s database permissions.
+                If row-level security hides the record, the route returns a 404. It accepts photo
+                IDs belonging to that painting and keeps storage paths on the server.</p>
+            <h3>What if a photo upload succeeds but the save times out?</h3>
+            <p>Sharp checks the image format and pixel limits, resizes the photo and encodes it
+                as WebP. The server uploads the file before updating the painting. If the database
+                response is lost, deleting the upload could break a save that actually succeeded.</p>
+            <p>The server reads the painting again. If the new file is attached, it can remove
+                replaced files that the painting no longer references. If the lookup fails, it
+                logs a warning and leaves the files in place.</p>
+            <h3>How do different canvas shapes fit the same grid?</h3>
+            <p>The gallery shifts from three columns to two and then one. Using
+                <code>object-fit: contain</code> leaves space around some paintings so visitors
+                can see the entire composition, including the edges of a wide landscape.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Demonstration</h2>
+        <div>
+            <p class="rounded-xl border border-border bg-surface p-6">Application walkthrough coming soon.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Lessons and future improvements</h2>
+        <div>
+            <p>A missing response leaves the outcome of a save uncertain. Keeping an extra file
+                is a safer trade-off than risking a missing image on a published painting.</p>
+            <p>A future improvement would be a periodic report of older files with no matching
+                catalog entry. Reviewing those candidates before deletion would make cleanup safer
+                after interrupted uploads.</p>
+        </div>
+    </section>
+</article>
+</body>
+</html>

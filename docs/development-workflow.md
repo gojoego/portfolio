@@ -2,7 +2,7 @@
 
 ## Local setup
 
-Install Git and a Java 21 JDK. The [wrapper](../.mvn/wrapper/maven-wrapper.properties)
+Install Git, a Java 21 JDK, Node.js 24 and npm 11. The [wrapper](../.mvn/wrapper/maven-wrapper.properties)
 downloads Maven 3.10.3 on first use. Allow network access for Maven and its
 dependencies. The default application and tests need no PostgreSQL server.
 
@@ -18,6 +18,24 @@ Java 21 even if the global Maven installation uses another JDK.
 export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
 ./mvnw -version
 ```
+
+## Build the stylesheet
+
+From the root, install dependencies from the lockfile and compile minified CSS.
+
+```bash
+npm ci
+npm run build:css
+```
+
+The [Tailwind CLI scripts](../package.json) scan Thymeleaf templates and compile
+[app.css](../src/main/css/app.css) to `src/main/resources/static/css/app.css`.
+The output is ignored by Git. Maven copies resources without invoking npm,
+so rebuild CSS before packaging after template or style changes.
+
+For local edits, run `npm run watch:css` in one terminal and start Spring Boot
+in another with `./mvnw spring-boot:run -Dspring-boot.run.addResources=true`.
+Refresh the browser after each rebuild. Stop the watcher before a production build.
 
 ## Run and verify
 
@@ -76,8 +94,8 @@ See [architecture](architecture.md) for the profile and schema behavior.
 ## CI and protected main
 
 [CI](../.github/workflows/ci.yml) runs on PRs targeting `main` and pushes to
-`main`. The **Build and test** job selects Temurin 21 on Ubuntu, caches Maven
-dependencies and runs the full wrapper command above. A failed command fails
+`main`. The **Build and test** job selects Temurin 21 on Ubuntu, sets up Node.js 24,
+caches npm and Maven downloads, runs `npm ci` and `npm run build:css`, then runs the full wrapper command above. A failed command fails
 the job. It has read-only repository access and a 15-minute timeout.
 
 GitHub's active rules require a PR, resolved review threads and a passing

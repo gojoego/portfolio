@@ -1,0 +1,71 @@
+@import "tailwindcss" source(none);
+@source "../resources/templates";
+
+@theme static {
+  --color-background: #101419;
+  --color-surface: #202a32;
+  --color-surface-muted: #293943;
+  --color-primary: #f4f5f6;
+  --color-secondary: #b6c0ca;
+  --color-accent: #147d91;
+  --color-accent-light: #75bfc7;
+  --color-border: #343d45;
+
+  --font-sans: system-ui, sans-serif;
+  --spacing-gutter: clamp(1.5rem, 6vw, 5rem);
+  --text-display: clamp(2.5rem, 7vw, 6rem);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    @apply bg-background font-sans text-primary;
+  }
+
+  body {
+    @apply text-base leading-relaxed sm:text-lg;
+  }
+
+  h1, h2, h3 {
+    @apply font-semibold leading-tight tracking-tight;
+  }
+
+  h1 {
+    @apply text-display tracking-tighter;
+  }
+
+  h2 {
+    @apply text-2xl md:text-4xl;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl;
+  }
+
+  a {
+    @apply text-accent-light underline underline-offset-4 hover:text-primary;
+  }
+
+  a, button, .btn {
+    @apply motion-safe:transition-colors motion-safe:duration-150;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent-light;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-6xl px-gutter;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-transparent
+      bg-accent px-5 py-2 font-medium text-white no-underline hover:bg-accent-light hover:text-background;
+  }
+
+  .btn-secondary {
+    @apply border-border bg-surface text-primary hover:bg-surface-muted hover:text-accent-light;
+  }
+}

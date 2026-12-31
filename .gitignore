@@ -67,3 +67,7 @@ temp/
 *.tmp
 *.swp
 *.swo
+
+# Frontend dependencies and compiled stylesheet
+/node_modules/
+/src/main/resources/static/css/app.css

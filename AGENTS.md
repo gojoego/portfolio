@@ -195,7 +195,8 @@ Use environment variables for database configuration.
 ## 8. Frontend Standards
 
 - Use Thymeleaf for server-side HTML rendering.
-- Use Tailwind CSS for styling.
+- Edit Tailwind tokens in `src/main/css/app.css` and use complete class names in Thymeleaf templates.
+- Run `npm ci` on setup and `npm run build:css` before packaging. Keep generated CSS out of Git.
 - Follow semantic HTML practices.
 - Prioritize responsive layouts.
 - Maintain keyboard accessibility.

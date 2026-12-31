@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" th:replace="~{layout :: page(
+    'About Joe Gallego | Software Engineer',
+    'Joe Gallego shares his path from social work to software engineering and how he approaches full-stack development, security and accessibility.',
+    'about', ~{::article})}">
+<body>
+<article class="case-study">
+    <header class="pb-12 sm:pt-6 sm:pb-20">
+        <p class="text-xs font-semibold tracking-[0.18em] text-accent-light">ABOUT JOE GALLEGO</p>
+        <h1 class="mt-5 max-w-[20ch] text-[clamp(2.125rem,5.3vw,4.5rem)] leading-[1.08] text-balance">
+            Building thoughtful software with purpose.
+        </h1>
+        <p class="mt-5 max-w-3xl text-lg text-pretty text-secondary sm:text-xl">
+            I’m Joe Gallego, a software engineer. I work across the stack, from the words on a form
+            to the database that stores what someone enters and the infrastructure that keeps it available.
+        </p>
+    </header>
+
+    <section>
+        <h2>Professional journey</h2>
+        <div>
+            <p>My path into software engineering started in social work. One habit I’ve carried
+                with me is to listen first. What is someone trying to do, and where are they getting stuck?</p>
+            <p>In IT, I saw how many steps stood between a new hire and their first day of work.
+                I built an onboarding portal that brought laptop setup and cloud application
+                instructions together. That’s the kind of problem that drew me to software development.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Engineering experience</h2>
+        <div>
+            <p>I build full-stack applications and design the APIs and database relationships behind them.
+                For <a th:href="@{/projects/moriah}">The Moriah Project</a>, that meant connecting
+                memorials to their authors in PostgreSQL and checking ownership in the Express API.
+                For <a th:href="@{/projects/painting-gallery}">Painting Gallery</a>, it meant keeping
+                an artist’s drafts private while making published work easy to browse.</p>
+            <p>I’ve used Docker, Kubernetes and AWS to deploy applications. I use GitHub Actions to
+                automate tests and builds, and to deploy the Moriah API to Fly.io.</p>
+            <p>I’m exploring AI-assisted development, especially how to use code review tools to
+                surface edge cases. The part that interests me most is turning a suggestion into
+                a test that shows whether the problem is real.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Technical toolkit</h2>
+        <div>
+            <dl class="divide-y divide-border rounded-xl border border-border bg-surface px-5 sm:px-7">
+                <div>
+                    <dt>Languages</dt>
+                    <dd>Java, JavaScript, TypeScript, SQL</dd>
+                </div>
+                <div>
+                    <dt>Frontend</dt>
+                    <dd>React, Next.js, Thymeleaf, Tailwind CSS</dd>
+                </div>
+                <div>
+                    <dt>Backend</dt>
+                    <dd>Spring Boot, Spring MVC, Node.js, Express</dd>
+                </div>
+                <div>
+                    <dt>Databases</dt>
+                    <dd>PostgreSQL with Supabase and Neon</dd>
+                </div>
+                <div>
+                    <dt>Infrastructure and delivery</dt>
+                    <dd>AWS, Docker, Kubernetes, Fly.io, GitHub Actions</dd>
+                </div>
+                <div>
+                    <dt>Testing and development</dt>
+                    <dd>JUnit, MockMvc, Jest, Supertest, Git, Maven</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section>
+        <h2>Engineering philosophy</h2>
+        <div>
+            <p>I start with the smallest useful change. Clear names and a separation between
+                presentation, business rules and data access help the next person follow the code.
+                I add another layer when I can explain what problem it solves.</p>
+            <p>I ask what happens when someone uses only a keyboard, opens a private link or loses
+                a connection halfway through a save. Those questions shape the interface, the
+                permission checks and the tests. When a bug slips through, I look for a test that
+                would catch it next time.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Get in touch</h2>
+        <div>
+            <p>Connect with me on <a href="https://www.linkedin.com/in/gallegojoe">LinkedIn</a>
+                or explore my work on <a href="https://github.com/gojoego">GitHub</a>.</p>
+            <a th:href="@{/}" class="inline-flex min-h-11 items-center gap-2 text-sm">
+                <span aria-hidden="true">←</span> Back to home
+            </a>
+        </div>
+    </section>
+</article>
+</body>
+</html>

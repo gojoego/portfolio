@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a problem with the portfolio.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Where did the problem occur and how did it affect you?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps in order. If the problem is intermittent, describe what you tried.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include any visible error message.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include relevant details such as browser, device, operating system, or Java version.
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots
+      description: Remove credentials, tokens, and personal information before sharing.

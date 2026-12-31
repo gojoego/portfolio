@@ -168,7 +168,7 @@ The planned production infrastructure includes:
 
 ## Development Status
 
-The foundation includes a server-rendered homepage and a health endpoint. Project detail pages, entities, and database migrations are pending.
+The foundation includes a server-rendered homepage and a health endpoint. The Moriah Project has a [case study](src/main/resources/templates/projects/moriah.html) at `/projects/moriah`. Entities and database migrations are pending.
 
 ## License
 

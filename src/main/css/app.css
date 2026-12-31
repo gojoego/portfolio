@@ -88,3 +88,29 @@
     @apply inline-flex min-h-11 items-center gap-2 self-start font-medium;
   }
 }
+
+@layer components {
+  .case-study section {
+    @apply grid gap-6 border-t border-border py-10 sm:py-14 lg:grid-cols-[1fr_2fr] lg:gap-12;
+  }
+
+  .case-study h2 {
+    @apply text-balance text-2xl sm:text-3xl;
+  }
+
+  .case-study section > div {
+    @apply max-w-prose space-y-5 text-pretty text-secondary;
+  }
+
+  .case-study h3 {
+    @apply text-xl text-primary not-first:mt-9;
+  }
+
+  .case-study dl > div {
+    @apply py-5;
+  }
+
+  .case-study dt {
+    @apply mb-1 font-semibold text-accent-light;
+  }
+}

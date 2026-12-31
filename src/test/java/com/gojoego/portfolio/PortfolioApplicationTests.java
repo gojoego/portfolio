@@ -36,6 +36,7 @@ class PortfolioApplicationTests {
                 .andExpect(content().string(containsString("id=\"projects\"")))
                 .andExpect(content().string(containsString("The Moriah Project")))
                 .andExpect(content().string(containsString("href=\"https://www.moriahproject.org\"")))
+                .andExpect(content().string(containsString("href=\"/projects/moriah\"")))
                 .andExpect(content().string(containsString("Painting Gallery")))
                 .andExpect(content().string(containsString("href=\"https://dianagallego.com\"")));
     }
@@ -48,6 +49,33 @@ class PortfolioApplicationTests {
                 .andExpect(content().string(containsString("aria-current=\"page\"")))
                 .andExpect(content().string(containsString("href=\"/#projects\"")))
                 .andExpect(content().string(containsString("Joe Gallego")))
+                .andExpect(content().string(containsString("href=\"https://github.com/gojoego\"")));
+    }
+
+    @Test
+    void moriahCaseStudyRenders(@Autowired MockMvc mvc) throws Exception {
+        mvc.perform(get("/projects/moriah"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("projects/moriah"))
+                .andExpect(content().string(containsString("<title>The Moriah Project | Case Study | Joe Gallego</title>")))
+                .andExpect(content().string(containsString("A community-centered platform created to support people navigating suicide loss")))
+                .andExpect(content().string(containsString("<h2>Project overview</h2>")))
+                .andExpect(content().string(containsString("<h2>Technical architecture</h2>")))
+                .andExpect(content().string(containsString("<h2>Engineering challenges</h2>")))
+                .andExpect(content().string(containsString("<h2>Demonstration</h2>")))
+                .andExpect(content().string(containsString("<h2>Lessons and future improvements</h2>")));
+    }
+
+    @Test
+    void moriahCaseStudyIncludesNavigationAndFooter(@Autowired MockMvc mvc) throws Exception {
+        mvc.perform(get("/projects/moriah"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("<nav aria-label=\"Primary\"")))
+                .andExpect(content().string(containsString("href=\"/\"")))
+                .andExpect(content().string(containsString("href=\"/#projects\"")))
+                .andExpect(content().string(containsString("Back to selected work")))
+                .andExpect(content().string(containsString("href=\"https://www.moriahproject.org\"")))
+                .andExpect(content().string(containsString("<footer")))
                 .andExpect(content().string(containsString("href=\"https://github.com/gojoego\"")));
     }
 

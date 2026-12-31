@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" th:replace="~{layout :: page(
+    'The Moriah Project | Case Study | Joe Gallego',
+    'How The Moriah Project supports people grieving a suicide loss through memorial writing, community and remembrance.',
+    'work', ~{::article})}">
+<body>
+<article class="case-study">
+    <a th:href="@{/#projects}" class="inline-flex min-h-11 items-center gap-2 text-sm">
+        <span aria-hidden="true">←</span> Back to selected work
+    </a>
+    <header class="py-12 sm:py-20">
+        <p class="text-xs font-semibold tracking-[0.18em] text-accent-light">CASE STUDY</p>
+        <h1 class="mt-4 text-[clamp(2.5rem,7vw,5rem)] text-balance">The Moriah Project</h1>
+        <p class="mt-5 max-w-3xl text-lg text-pretty text-secondary sm:text-xl">
+            A community-centered platform created to support people navigating suicide loss through shared experiences, remembrance, and access to helpful resources.
+        </p>
+        <a class="btn mt-8 gap-3 text-base" href="https://www.moriahproject.org">
+            Visit The Moriah Project <span aria-hidden="true">↗</span>
+        </a>
+    </header>
+
+    <section>
+        <h2>Project overview</h2>
+        <div>
+            <p>After losing someone to suicide, people may still have things they wish they could say.
+                The Moriah Project offers a place to put those words into a memorial and read what
+                others have shared.</p>
+            <p>Visitors can read published stories without an account. Members can write and revise
+                their own tributes, respond to others through comments and find support resources.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Technical architecture</h2>
+        <div>
+            <p>A memorial moves through three parts of the application, from the writing form to the public feed.</p>
+            <dl class="divide-y divide-border rounded-xl border border-border bg-surface px-5 sm:px-7">
+                <div>
+                    <dt>Web application</dt>
+                    <dd>Next.js renders the React interface on Vercel. The frontend uses TypeScript
+                        and Tailwind CSS for the reading and writing views.</dd>
+                </div>
+                <div>
+                    <dt>REST API</dt>
+                    <dd>Express runs on Node.js with TypeScript. At <code>/api/posts</code>, a GET
+                        lists published stories and an authenticated POST creates a memorial.</dd>
+                </div>
+                <div>
+                    <dt>Data model</dt>
+                    <dd>Supabase hosts PostgreSQL. Each post references its author, and each comment
+                        references both a post and its own author. Versioned SQL migrations track schema changes.</dd>
+                </div>
+            </dl>
+            <h3>Testing and deployment</h3>
+            <p>Jest and Supertest exercise API routes. GitHub Actions runs Playwright browser tests
+                against seeded local Supabase instances, keeping test data separate from production.
+                A separate workflow deploys the Express API to Fly.io.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Engineering challenges</h2>
+        <div>
+            <h3>Who can change a memorial?</h3>
+            <p>Reading a tribute is public. Editing it is personal. The interface requests ownership
+                information separately so the public feed can omit account IDs. When someone edits
+                or deletes a post, the database query must match both the post ID and the signed-in
+                author’s ID. Hiding an edit button alone would leave the API unprotected.</p>
+            <h3>What happens after sign-out?</h3>
+            <p>A signed token can remain valid after someone signs out. On protected requests,
+                the API verifies the JWT, checks its session version against the account and reads
+                the current role. Signing out changes the stored version, so the API rejects older
+                tokens. The trade-off is an account lookup on each protected request.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Demonstration</h2>
+        <div>
+            <p class="rounded-xl border border-border bg-surface p-6">Application walkthrough coming soon.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Lessons and future improvements</h2>
+        <div>
+            <p>The distinction between reading and editing shaped the design. A reader needs the
+                story and a display name. Only the server needs the account ID to authorize a change.</p>
+            <p>A useful next step would be to test the writing flow with people who use keyboards
+                and screen readers, especially how easily they can recover from a submission error
+                and return to their words.</p>
+        </div>
+    </section>
+</article>
+</body>
+</html>

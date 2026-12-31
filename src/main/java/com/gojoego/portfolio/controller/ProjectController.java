@@ -10,4 +10,9 @@ public class ProjectController {
     public String moriah() {
         return "projects/moriah";
     }
+
+    @GetMapping("/projects/painting-gallery")
+    public String paintingGallery() {
+        return "projects/painting-gallery";
+    }
 }

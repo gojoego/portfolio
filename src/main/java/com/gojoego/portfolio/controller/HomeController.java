@@ -12,6 +12,11 @@ public class HomeController {
         return "home";
     }
 
+    @GetMapping("/about")
+    public String about() {
+        return "about";
+    }
+
     @GetMapping("/health")
     @ResponseBody
     public String health() {

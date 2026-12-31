@@ -49,8 +49,44 @@ class PortfolioApplicationTests {
                 .andExpect(content().string(containsString("<title>Joe Gallego | Software Engineer</title>")))
                 .andExpect(content().string(containsString("aria-current=\"page\"")))
                 .andExpect(content().string(containsString("href=\"/#projects\"")))
+                .andExpect(content().string(containsString("href=\"/about\"")))
                 .andExpect(content().string(containsString("Joe Gallego")))
                 .andExpect(content().string(containsString("href=\"https://github.com/gojoego\"")));
+    }
+
+    @Test
+    void aboutRendersProfessionalBackgroundAndMetadata(@Autowired MockMvc mvc) throws Exception {
+        mvc.perform(get("/about"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("about"))
+                .andExpect(content().string(containsString("<title>About Joe Gallego | Software Engineer</title>")))
+                .andExpect(content().string(containsString("name=\"description\" content=\"Joe Gallego shares")))
+                .andExpect(content().string(containsString("property=\"og:title\" content=\"About Joe Gallego")))
+                .andExpect(content().string(containsString("property=\"og:description\" content=\"Joe Gallego shares")))
+                .andExpect(content().string(containsString("Building thoughtful software with purpose.")))
+                .andExpect(content().string(containsString("I’m Joe Gallego, a software engineer.")))
+                .andExpect(content().string(containsString("<h2>Professional journey</h2>")))
+                .andExpect(content().string(containsString("social work")))
+                .andExpect(content().string(containsString("<h2>Engineering experience</h2>")))
+                .andExpect(content().string(containsString("<h2>Technical toolkit</h2>")))
+                .andExpect(content().string(containsString("<dt>Languages</dt>")))
+                .andExpect(content().string(containsString("<h2>Engineering philosophy</h2>")));
+    }
+
+    @Test
+    void aboutIncludesNavigationContactLinksAndFooter(@Autowired MockMvc mvc) throws Exception {
+        mvc.perform(get("/about"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("<nav aria-label=\"Primary\"")))
+                .andExpect(content().string(containsString("href=\"/about\" aria-current=\"page\"")))
+                .andExpect(content().string(containsString("href=\"/\"")))
+                .andExpect(content().string(containsString("Back to home")))
+                .andExpect(content().string(containsString("href=\"/projects/moriah\"")))
+                .andExpect(content().string(containsString("href=\"/projects/painting-gallery\"")))
+                .andExpect(content().string(containsString("<h2>Get in touch</h2>")))
+                .andExpect(content().string(containsString("href=\"https://www.linkedin.com/in/gallegojoe\">LinkedIn</a>")))
+                .andExpect(content().string(containsString("href=\"https://github.com/gojoego\">GitHub</a>")))
+                .andExpect(content().string(containsString("<footer")));
     }
 
     @Test
@@ -71,6 +107,7 @@ class PortfolioApplicationTests {
     void moriahCaseStudyIncludesNavigationAndFooter(@Autowired MockMvc mvc) throws Exception {
         mvc.perform(get("/projects/moriah"))
                 .andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/about\"")))
                 .andExpect(content().string(containsString("<nav aria-label=\"Primary\"")))
                 .andExpect(content().string(containsString("href=\"/\"")))
                 .andExpect(content().string(containsString("href=\"/#projects\"")))
@@ -99,6 +136,7 @@ class PortfolioApplicationTests {
     void paintingGalleryCaseStudyIncludesNavigationAndFooter(@Autowired MockMvc mvc) throws Exception {
         mvc.perform(get("/projects/painting-gallery"))
                 .andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/about\"")))
                 .andExpect(content().string(containsString("<nav aria-label=\"Primary\"")))
                 .andExpect(content().string(containsString("href=\"/\"")))
                 .andExpect(content().string(containsString("href=\"/#projects\"")))

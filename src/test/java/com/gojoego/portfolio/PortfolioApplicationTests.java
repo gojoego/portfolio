@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -134,6 +135,28 @@ class PortfolioApplicationTests {
                 .andExpect(content().string(containsString("href=\"https://dianagallego.com\"")));
     }
 
+    @ParameterizedTest
+    @CsvSource({"/, Home", "/about, About", "/projects/moriah,", "/projects/painting-gallery,"})
+    void primaryNavigationIdentifiesOnlyCurrentDestinations(String path, String current, @Autowired MockMvc mvc)
+            throws Exception {
+        String html = mvc.perform(get(path)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(html).contains("href=\"#main-content\"", "<main id=\"main-content\" tabindex=\"-1\"")
+                .containsOnlyOnce("<nav aria-label=\"Primary\"");
+        String nav = html.substring(html.indexOf("<nav aria-label=\"Primary\""), html.indexOf("</nav>"));
+        assertThat(nav).contains("navbar-expand-md", "href=\"/\">Joe Gallego</a>",
+                        "data-bs-toggle=\"collapse\"", "data-bs-target=\"#primary-menu\"",
+                        "aria-controls=\"primary-menu\"", "aria-label=\"Toggle navigation\"",
+                        "aria-expanded=\"false\"", "class=\"collapse navbar-collapse\" id=\"primary-menu\"")
+                .containsPattern("href=\"/\"[^>]*>Home</a>")
+                .containsPattern("href=\"/about\"[^>]*>About</a>")
+                .doesNotContain("href=\"/projects\"", "href=\"/resume\"", "href=\"/contact\"");
+        if (current == null) {
+            assertThat(nav).doesNotContain("aria-current=");
+        } else {
+            assertThat(nav).containsOnlyOnce("aria-current=").contains("aria-current=\"page\">" + current + "</a>");
+        }
+    }
+
     @Test
     void homepageIncludesSharedLayout(@Autowired MockMvc mvc) throws Exception {
         mvc.perform(get("/"))
@@ -170,7 +193,6 @@ class PortfolioApplicationTests {
         mvc.perform(get("/about"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("<nav aria-label=\"Primary\"")))
-                .andExpect(content().string(containsString("href=\"/about\" aria-current=\"page\"")))
                 .andExpect(content().string(containsString("href=\"/\"")))
                 .andExpect(content().string(containsString("Back to home")))
                 .andExpect(content().string(containsString("href=\"/projects/moriah\"")))
@@ -232,7 +254,6 @@ class PortfolioApplicationTests {
                 .andExpect(content().string(containsString("<nav aria-label=\"Primary\"")))
                 .andExpect(content().string(containsString("href=\"/\"")))
                 .andExpect(content().string(containsString("href=\"/#projects\"")))
-                .andExpect(content().string(containsString("aria-current=\"true\"")))
                 .andExpect(content().string(containsString("Back to selected work")))
                 .andExpect(content().string(containsString("href=\"https://dianagallego.com\"")))
                 .andExpect(content().string(containsString("<footer")))

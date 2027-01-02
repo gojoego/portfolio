@@ -69,18 +69,38 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 /* Links, navigation and keyboard focus */
 a { color: var(--bs-link-color); text-underline-offset: .25em; }
 a:hover { color: var(--bs-link-hover-color); }
-.nav {
-  --bs-nav-link-color: var(--text-secondary);
-  --bs-nav-link-hover-color: var(--text);
-  --bs-nav-link-padding-x: 0;
-  --bs-nav-link-padding-y: .75rem;
+.site-header { background: var(--background-elevated); }
+.skip-link:focus {
+  align-self: center;
+  margin-block: .75rem;
 }
-.nav-link[aria-current] {
+.site-header .navbar {
+  --bs-navbar-padding-y: .875rem;
+  --bs-navbar-brand-color: var(--text);
+  --bs-navbar-brand-hover-color: var(--lavender);
+  --bs-navbar-color: var(--text-secondary);
+  --bs-navbar-hover-color: var(--lavender);
+  --bs-navbar-nav-link-padding-x: 1rem;
+  --bs-navbar-toggler-border-color: var(--text-secondary);
+}
+.navbar-brand { letter-spacing: -.035em; }
+.navbar-toggler { min-height: 2.75rem; }
+.site-header .nav-link {
+  padding: .75rem 1rem;
+  border-radius: .625rem;
+}
+.site-header .nav-link:hover,
+.site-header .nav-link[aria-current="page"] {
+  background: var(--surface-elevated);
   color: var(--lavender);
-  text-decoration: underline;
-  text-underline-offset: .5rem;
 }
-:focus-visible, .nav-link:focus-visible, .btn:focus-visible {
+.site-header .nav-link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--purple-secondary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+:focus-visible, .nav-link:focus-visible, .navbar-toggler:focus-visible, .btn:focus-visible {
   outline: 2px solid var(--lavender);
   outline-offset: .25rem;
   box-shadow: none;

@@ -66,6 +66,29 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 }
 .lead { max-width: 48rem; font-weight: 400; }
 
+/* Page introductions inherit the navy page surface. */
+.page-intro .breadcrumb {
+  --bs-breadcrumb-divider-color: var(--text-secondary);
+  --bs-breadcrumb-item-active-color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+.page-intro .intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+.page-intro h1 { overflow-wrap: anywhere; }
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .page-intro .headline-accent {
+      background: linear-gradient(110deg, var(--lavender), var(--purple-secondary));
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
 /* Links, navigation and keyboard focus */
 a { color: var(--bs-link-color); text-underline-offset: .25em; }
 a:hover { color: var(--bs-link-hover-color); }

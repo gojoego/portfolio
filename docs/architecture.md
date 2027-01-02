@@ -60,13 +60,31 @@ flowchart LR
 - `GET /health` uses `@ResponseBody` to write `UP` directly. This checks HTTP
   responsiveness only. No route queries a database.
 
+## Shared layout and navigation
+
+Each page passes its title, description, active destination and content fragment
+to `layout :: page`. The layout owns the document head, primary navigation,
+skip link, main landmark and footer. Only Home and About currently have
+top-level destinations. Case studies and errors pass `null` so no link claims
+to be the current page. Add Projects, Résumé and Contact when their routes exist.
+
+Bootstrap Collapse handles the menu below 768px. The shared footer uses the
+current year and the same social profiles as About. A flexible main container
+keeps the footer at the bottom of short pages without covering longer content.
+
+For an interior page, use `header.page-intro` with one `h1`. Optional elements
+include a labeled breadcrumb navigation with Bootstrap's `.breadcrumb` list,
+an `.eyebrow`, a `.lead` description and links grouped in `.intro-actions`.
+Use `.headline-accent` on a short span for gradient emphasis. The homepage
+keeps its own introduction.
+
 ## Local frontend assets
 
 The [asset build](../scripts/build-assets.mjs) combines Bootstrap 5.3.9 CSS
 with the [portfolio theme](../src/main/css/app.css). It extracts embedded
 SVGs into same-origin files under `/vendor/bootstrap/` to preserve the CSP.
 This path also serves the deferred Bootstrap bundle and Bootstrap Icons 1.13.2
-SVG sprite. Error pages use the same stylesheet and omit JavaScript.
+SVG sprite. Error pages use the same stylesheet and local navbar script.
 Only fingerprinted application CSS gets the one-year immutable policy.
 
 ## Configuration and persistence

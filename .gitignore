@@ -68,6 +68,7 @@ temp/
 *.swp
 *.swo
 
-# Frontend dependencies and compiled stylesheet
+# Frontend dependencies and generated assets
 /node_modules/
 /src/main/resources/static/css/app.css
+/src/main/resources/static/vendor/bootstrap/

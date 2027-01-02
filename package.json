@@ -2,13 +2,11 @@
   "name": "portfolio",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss -i src/main/css/app.css -o src/main/resources/static/css/app.css --minify",
-    "watch:css": "tailwindcss -i src/main/css/app.css -o src/main/resources/static/css/app.css --watch"
+    "build:assets": "node scripts/build-assets.mjs",
+    "watch:assets": "node --watch-path=src/main/css scripts/build-assets.mjs"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "4.3.5",
     "bootstrap": "5.3.9",
-    "bootstrap-icons": "1.13.2",
-    "tailwindcss": "4.3.5"
+    "bootstrap-icons": "1.13.2"
   }
 }

@@ -5,12 +5,12 @@
     'about', ~{::article})}">
 <body>
 <article class="case-study">
-    <header class="pb-12 sm:pt-6 sm:pb-20">
-        <p class="text-xs font-semibold tracking-[0.18em] text-accent-light">ABOUT JOE GALLEGO</p>
-        <h1 class="mt-5 max-w-[20ch] text-[clamp(2.125rem,5.3vw,4.5rem)] leading-[1.08] text-balance">
+    <header class="pb-5 pt-sm-4">
+        <p class="eyebrow">ABOUT JOE GALLEGO</p>
+        <h1 class="intro-title mt-4">
             Building thoughtful software with purpose.
         </h1>
-        <p class="mt-5 max-w-3xl text-lg text-pretty text-secondary sm:text-xl">
+        <p class="lead mt-4">
             I’m Joe Gallego, a software engineer. I work across the stack, from the words on a form
             to the database that stores what someone enters and the infrastructure that keeps it available.
         </p>
@@ -46,7 +46,7 @@
     <section>
         <h2>Technical toolkit</h2>
         <div>
-            <dl class="divide-y divide-border rounded-xl border border-border bg-surface px-5 sm:px-7">
+            <dl class="card px-4">
                 <div>
                     <dt>Languages</dt>
                     <dd>Java, JavaScript, TypeScript, SQL</dd>
@@ -93,7 +93,7 @@
         <div>
             <p>Connect with me on <a href="https://www.linkedin.com/in/gallegojoe">LinkedIn</a>
                 or explore my work on <a href="https://github.com/gojoego">GitHub</a>.</p>
-            <a th:href="@{/}" class="inline-flex min-h-11 items-center gap-2 text-sm">
+            <a th:href="@{/}" class="back-link small">
                 <span aria-hidden="true">←</span> Back to home
             </a>
         </div>

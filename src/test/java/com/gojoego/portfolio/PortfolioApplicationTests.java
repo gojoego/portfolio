@@ -1,6 +1,8 @@
 package com.gojoego.portfolio;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -18,6 +20,25 @@ class PortfolioApplicationTests {
 
     @Test
     void contextLoads() {
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/", "/about", "/projects/moriah", "/projects/painting-gallery", "/health", "/css/app.css"})
+    void responsesIncludeSecurityHeaders(String path, @Autowired MockMvc mvc) throws Exception {
+        mvc.perform(get(path))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Security-Policy",
+                        "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"))
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Referrer-Policy", "strict-origin-when-cross-origin"))
+                .andExpect(header().string("Permissions-Policy", "camera=(), microphone=(), geolocation=()"));
+    }
+
+    @Test
+    void stylesheetIsServedAsCss(@Autowired MockMvc mvc) throws Exception {
+        mvc.perform(get("/css/app.css"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith("text/css"));
     }
 
     @Test

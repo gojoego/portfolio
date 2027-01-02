@@ -47,8 +47,11 @@ class ErrorPageTests {
                     .contains("<h1", ">" + heading + "</h1>", "<nav aria-label=\"Primary\"", "<footer")
                     .containsPattern("href=\"/css/app-[a-f0-9]{32}\\.css\"")
                     .containsPattern("<a [^>]*href=\"/\"[^>]*>Back to home</a>")
+                    .contains("aria-controls=\"primary-menu\"",
+                            "<script defer src=\"/vendor/bootstrap/bootstrap.bundle.min.js\"></script>")
+                    .containsOnlyOnce("<script")
                     .doesNotContain(path, "private diagnostic", "IllegalStateException", "FailureController",
-                            "<script", "<style", "style=");
+                            "aria-current=", "<style", "style=");
             var headers = response.headers();
             assertThat(headers.firstValue("Content-Security-Policy"))
                     .contains("default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");

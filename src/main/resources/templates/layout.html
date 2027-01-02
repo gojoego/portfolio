@@ -8,25 +8,33 @@
     <meta property="og:title" th:content="${title}">
     <meta property="og:description" th:content="${description}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
-    <script th:if="${active != null}" defer th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}"></script>
+    <script defer th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}"></script>
     <title th:text="${title}"></title>
 </head>
 <body class="d-flex flex-column">
-<header th:fragment="header(active)" class="border-bottom">
-    <div class="container page-container d-flex flex-wrap align-items-center justify-content-between column-gap-4 py-3 py-sm-4">
-        <span class="fs-5 fw-semibold">Joe Gallego</span>
-        <nav aria-label="Primary" class="nav align-items-center column-gap-4 small fw-medium">
-            <a th:href="@{/}" th:aria-current="${active == 'home' ? 'page' : null}"
-               class="nav-link">Home</a>
-            <a th:href="@{/#projects}" th:aria-current="${active == 'work' ? 'true' : null}"
-               class="nav-link">Work</a>
-            <a th:href="@{/about}" th:aria-current="${active == 'about' ? 'page' : null}"
-               class="nav-link">About</a>
-        </nav>
-    </div>
+<a class="visually-hidden-focusable skip-link" href="#main-content">Skip to content</a>
+<header class="site-header border-bottom">
+    <nav aria-label="Primary" th:fragment="navigation(active)" class="navbar navbar-expand-md">
+        <div class="container page-container">
+            <a class="navbar-brand fw-semibold" th:href="@{/}">Joe Gallego</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#primary-menu" aria-controls="primary-menu"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="primary-menu">
+                <div class="navbar-nav ms-auto gap-md-2 small fw-medium">
+                    <a class="nav-link" th:href="@{/}"
+                       th:aria-current="${active == 'home' ? 'page' : null}">Home</a>
+                    <a class="nav-link" th:href="@{/about}"
+                       th:aria-current="${active == 'about' ? 'page' : null}">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
 </header>
 
-<main class="container page-container d-flex flex-column flex-grow-1 justify-content-center section-space">
+<main id="main-content" tabindex="-1" th:fragment="main(content)" class="container page-container d-flex flex-column flex-grow-1 justify-content-center section-space">
     <th:block th:replace="${content}"></th:block>
 </main>
 

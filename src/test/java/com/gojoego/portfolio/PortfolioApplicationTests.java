@@ -1,14 +1,22 @@
 package com.gojoego.portfolio;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.util.DigestUtils;
+import org.springframework.web.servlet.resource.ResourceUrlProvider;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -25,7 +33,11 @@ class PortfolioApplicationTests {
     @ParameterizedTest
     @ValueSource(strings = {"/", "/about", "/projects/moriah", "/projects/painting-gallery", "/health", "/css/app.css"})
     void responsesIncludeSecurityHeaders(String path, @Autowired MockMvc mvc) throws Exception {
-        mvc.perform(get(path))
+        getWithSecurityHeaders(mvc, path);
+    }
+
+    private ResultActions getWithSecurityHeaders(MockMvc mvc, String path) throws Exception {
+        return mvc.perform(get(path))
                 .andExpect(status().isOk())
                 .andExpect(header().string("Content-Security-Policy",
                         "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"))
@@ -35,10 +47,39 @@ class PortfolioApplicationTests {
     }
 
     @Test
-    void stylesheetIsServedAsCss(@Autowired MockMvc mvc) throws Exception {
-        mvc.perform(get("/css/app.css"))
+    void homepageLinksToCacheableStylesheet(@Autowired MockMvc mvc) throws Exception {
+        byte[] css = mvc.perform(get("/css/app.css"))
                 .andExpect(status().isOk())
-                .andExpect(content().contentTypeCompatibleWith("text/css"));
+                .andExpect(header().string("Cache-Control", "no-cache"))
+                .andExpect(content().contentTypeCompatibleWith("text/css"))
+                .andReturn().getResponse().getContentAsByteArray();
+        String url = "/css/app-" + DigestUtils.md5DigestAsHex(css) + ".css";
+
+        mvc.perform(get("/"))
+                .andExpect(content().string(containsString("href=\"" + url + "\"")));
+        getWithSecurityHeaders(mvc, url)
+                .andExpect(content().contentTypeCompatibleWith("text/css"))
+                .andExpect(content().bytes(css))
+                .andExpect(header().string("Cache-Control", "max-age=31536000, public, immutable"));
+    }
+
+    @Test
+    void stylesheetVersionTracksContent(@Autowired ResourceUrlProvider urls) throws Exception {
+        Path directory = new ClassPathResource("static/css/").getFile().toPath();
+        Path file = Files.createTempFile(directory, "version-test", ".css");
+        String path = "/css/" + file.getFileName();
+        try {
+            Files.writeString(file, "body { color: teal; }");
+            String original = urls.getForLookupPath(path);
+            assertThat(original).isNotNull().isNotEqualTo(path);
+            Files.writeString(file, "body { color: teal; }");
+            assertThat(urls.getForLookupPath(path)).isEqualTo(original);
+
+            Files.writeString(file, "body { color: blue; }");
+            assertThat(urls.getForLookupPath(path)).isNotNull().isNotIn(path, original);
+        } finally {
+            Files.deleteIfExists(file);
+        }
     }
 
     @Test

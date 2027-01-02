@@ -54,9 +54,11 @@ command to clean, compile, test, package and verify.
 ./mvnw --batch-mode --no-transfer-progress clean verify
 ```
 
-The [JUnit suite](../src/test/java/com/gojoego/portfolio/PortfolioApplicationTests.java)
-loads the Spring Boot context with the `test` profile and uses MockMvc to check
-the homepage, Moriah case study and health endpoint. It does not verify PostgreSQL connectivity.
+The [MockMvc tests](../src/test/java/com/gojoego/portfolio/PortfolioApplicationTests.java)
+cover public routes, headers and stylesheet versioning. The
+[error page tests](../src/test/java/com/gojoego/portfolio/ErrorPageTests.java)
+start an embedded server on a random port to check error dispatch. Both use
+the `test` profile. PostgreSQL coverage is [future work](decisions/0005-testing.md).
 
 ### Optional PostgreSQL profile
 

@@ -115,19 +115,22 @@ class PortfolioApplicationTests {
     }
 
     @Test
-    void homepageRenders(@Autowired MockMvc mvc) throws Exception {
-        mvc.perform(get("/"))
+    void homepageIntroducesJoeAndLinksToHisWork(@Autowired MockMvc mvc) throws Exception {
+        String html = mvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("home"))
-                .andExpect(content().string(containsString("Building software that makes a positive impact on the world.")));
+                .andReturn().getResponse().getContentAsString();
+        assertThat(html).containsOnlyOnce("<h1").contains("FULL-STACK SOFTWARE ENGINEER", "Joe Gallego.</span>",
+                "web apps and APIs backed by PostgreSQL", "DevOps", "id=\"projects\"");
+        String hero = html.substring(html.indexOf("<section"), html.indexOf("</section>"));
+        assertThat(hero).contains("href=\"/#projects\"", "Explore My Work", "href=\"https://github.com/gojoego\"",
+                "Technology highlights", ">Java</li>", ">Spring Boot</li>", ">Docker</li>", ">AWS</li>");
     }
 
     @Test
     void homepageFeaturesBothProjects(@Autowired MockMvc mvc) throws Exception {
         mvc.perform(get("/"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Explore My Work")))
-                .andExpect(content().string(containsString("id=\"projects\"")))
                 .andExpect(content().string(containsString("The Moriah Project")))
                 .andExpect(content().string(containsString("href=\"https://www.moriahproject.org\"")))
                 .andExpect(content().string(containsString("href=\"/projects/moriah\"")))
@@ -170,15 +173,13 @@ class PortfolioApplicationTests {
     }
 
     @Test
-    void homepageIncludesSharedLayout(@Autowired MockMvc mvc) throws Exception {
-        mvc.perform(get("/"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("<title>Joe Gallego | Software Engineer</title>")))
-                .andExpect(content().string(containsString("aria-current=\"page\"")))
-                .andExpect(content().string(containsString("href=\"/#projects\"")))
-                .andExpect(content().string(containsString("href=\"/about\"")))
-                .andExpect(content().string(containsString("Joe Gallego")))
-                .andExpect(content().string(containsString("href=\"https://github.com/gojoego\"")));
+    void homepageIncludesMetadataAndSharedLayout(@Autowired MockMvc mvc) throws Exception {
+        String html = mvc.perform(get("/")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        String title = "Joe Gallego | Full-Stack Software Engineer";
+        String description = "Explore Joe Gallego’s full-stack projects";
+        assertThat(html).contains("<title>" + title + "</title>", "name=\"description\" content=\"" + description,
+                "property=\"og:title\" content=\"" + title + "\"", "property=\"og:description\" content=\"" + description,
+                "property=\"og:type\" content=\"website\"", "<nav aria-label=\"Primary\"", "<footer");
     }
 
     @Test

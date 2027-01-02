@@ -197,7 +197,19 @@ a:hover { color: var(--bs-link-hover-color); }
   box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), 0.35);
 }
 
-/* Existing project grid and case study layouts */
+/* Homepage */
+.home-hero {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at 50% 35%, rgba(var(--bs-primary-rgb), .13), transparent 68%);
+}
+.home-hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  line-height: 1.08;
+}
+.home-hero .intro-copy { max-width: 39rem; }
+.home-hero .badge { white-space: normal; }
+
+
 .project-grid { grid-template-columns: minmax(0, 1fr); }
 .project-card {
   padding: clamp(1.25rem, 3vw, 2rem);

@@ -148,9 +148,10 @@ dedicated login with permission to create objects in its schema. In zsh:
 
 ```zsh
 export DB_URL=jdbc:postgresql://localhost:5432/portfolio
-read "DB_USERNAME?Local database user: "
-read -s "DB_PASSWORD?Local database password: "
+IFS= read -r "DB_USERNAME?Database user: "
+IFS= read -r -s "DB_PASSWORD?Database password: "
 echo
+
 export DB_USERNAME DB_PASSWORD
 SPRING_PROFILES_ACTIVE=db ./mvnw spring-boot:run
 unset DB_USERNAME DB_PASSWORD DB_URL

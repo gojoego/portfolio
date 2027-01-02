@@ -10,7 +10,7 @@ A full-stack portfolio application built with Java and Spring Boot, using server
 | Framework | Spring Boot |
 | Web | Spring MVC |
 | Templating | Thymeleaf |
-| Styling | Tailwind CSS |
+| Styling | Bootstrap 5.3.9 and Bootstrap Icons 1.13.2 |
 | Data Access | Spring Data JPA |
 | ORM | Hibernate |
 | Database | PostgreSQL |
@@ -83,7 +83,7 @@ portfolio/
 
 - Java 21 JDK
 - Git
-- Node.js 24 and npm 11 for Tailwind CSS
+- Node.js 24 and npm 11 for building local frontend assets
 
 On macOS, check that Maven uses the Java 21 JDK. If needed, set `JAVA_HOME` for the current shell.
 
@@ -101,15 +101,16 @@ git clone https://github.com/gojoego/portfolio.git
 cd portfolio
 ```
 
-Install the locked frontend dependencies and compile the production stylesheet:
+Install the locked frontend dependencies and build the local Bootstrap assets:
 
 ```bash
 npm ci
-npm run build:css
+npm run build:assets
 ```
 
-Maven packages existing resources and does not run npm. Build CSS before
-starting or packaging the app. For live CSS edits, run `npm run watch:css`
+The asset build replaces Tailwind with Bootstrap CSS, the local JavaScript bundle
+and an SVG icon sprite. Maven packages these resources without running npm. Build assets before
+starting or packaging the app. For live CSS edits, run `npm run watch:assets`
 in a second terminal and follow the [development workflow](docs/development-workflow.md).
 
 Run the application:

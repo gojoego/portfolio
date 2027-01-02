@@ -8,7 +8,7 @@ decisions below guide future work. The runtime sections describe what ships toda
 | Decision | How it guides development |
 | --- | --- |
 | [Modular monolith](decisions/0001-modular-monolith.md) | Deploy one JAR and keep feature boundaries inside the application. |
-| [Java-first architecture](decisions/0002-java-first.md) | Use Java 21 and Spring MVC with Thymeleaf and Tailwind. |
+| [Java-first architecture](decisions/0002-java-first.md) | Use Java 21 and Spring MVC with Thymeleaf and Bootstrap. |
 | [Package by feature](decisions/0003-package-by-feature.md) | Group related code as features grow. Inject dependencies through constructors. |
 | [Persistence](decisions/0004-persistence.md) | Use PostgreSQL, JPA and Flyway when features need durable data. |
 | [Testing](decisions/0005-testing.md) | Match test scope to the behavior being verified. |
@@ -47,7 +47,7 @@ flowchart LR
 - `GET /` returns the view name `home`. Thymeleaf renders
   [home.html](../src/main/resources/templates/home.html) with an introduction and two
   featured projects using the [shared layout](../src/main/resources/templates/layout.html).
-  Tailwind CSS 4.3.5 compiles `/css/app.css`. Spring MVC rewrites the shared
+  Spring MVC rewrites the shared
   Thymeleaf link to `/css/app-<content-hash>.css`, including on error pages.
   Browsers can cache this version for a year (`public, immutable`). The original
   URL requires revalidation (`no-cache`). Development and production use the same
@@ -59,6 +59,15 @@ flowchart LR
   also resolves custom HTML templates for 404 and 500 errors.
 - `GET /health` uses `@ResponseBody` to write `UP` directly. This checks HTTP
   responsiveness only. No route queries a database.
+
+## Local frontend assets
+
+The [asset build](../scripts/build-assets.mjs) combines Bootstrap 5.3.9 CSS
+with the [portfolio theme](../src/main/css/app.css). It extracts embedded
+SVGs into same-origin files under `/vendor/bootstrap/` to preserve the CSP.
+This path also serves the deferred Bootstrap bundle and Bootstrap Icons 1.13.2
+SVG sprite. Error pages use the same stylesheet and omit JavaScript.
+Only fingerprinted application CSS gets the one-year immutable policy.
 
 ## Configuration and persistence
 

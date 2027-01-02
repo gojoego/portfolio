@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" th:replace="~{layout :: page(
+    'Something went wrong | Joe Gallego',
+    'Something went wrong. Return to Joe Gallego’s portfolio.',
+    null, ~{::section})}">
+<body>
+<section aria-labelledby="error-heading">
+    <p class="text-xs font-semibold tracking-[0.18em] text-accent-light">500</p>
+    <h1 id="error-heading" class="mt-5 text-balance">Something went wrong.</h1>
+    <p class="mt-6 max-w-2xl text-pretty text-secondary">Something unexpected happened. Please try again later.</p>
+    <a th:href="@{/}" class="btn mt-8 text-base">Back to home</a>
+</section>
+</body>
+</html>

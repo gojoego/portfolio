@@ -2,6 +2,7 @@ package com.gojoego.portfolio;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -61,6 +62,35 @@ class PortfolioApplicationTests {
                 .andExpect(content().contentTypeCompatibleWith("text/css"))
                 .andExpect(content().bytes(css))
                 .andExpect(header().string("Cache-Control", "max-age=31536000, public, immutable"));
+    }
+
+    @Test
+    void bootstrapAssetsAreServedLocally(@Autowired MockMvc mvc) throws Exception {
+        String script = "/vendor/bootstrap/bootstrap.bundle.min.js";
+        mvc.perform(get("/"))
+                .andExpect(content().string(containsString("data-bs-theme=\"dark\"")))
+                .andExpect(content().string(containsString("src=\"" + script + "\"")));
+
+        getWithSecurityHeaders(mvc, script)
+                .andExpect(header().string("Content-Type", containsString("javascript")))
+                .andExpect(content().string(containsString("Bootstrap v5.")));
+        getWithSecurityHeaders(mvc, "/vendor/bootstrap/bootstrap-icons.svg")
+                .andExpect(content().contentTypeCompatibleWith("image/svg+xml"))
+                .andExpect(content().string(containsString("<symbol")));
+    }
+
+    @Test
+    void bootstrapCssUsesSameOriginImages(@Autowired MockMvc mvc) throws Exception {
+        String css = mvc.perform(get("/css/app.css")).andReturn().getResponse().getContentAsString();
+        assertThat(css).contains("--bs-btn-bg", "--bs-body-bg: var(--background)", "url(")
+                .doesNotContain("data:", "@import");
+
+        var urls = Pattern.compile("url\\(([^)]+)\\)").matcher(css);
+        while (urls.find()) {
+            String path = urls.group(1).replace("\"", "");
+            assertThat(path).startsWith("/vendor/bootstrap/").endsWith(".svg");
+            getWithSecurityHeaders(mvc, path).andExpect(content().contentTypeCompatibleWith("image/svg+xml"));
+        }
     }
 
     @Test

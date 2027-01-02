@@ -34,14 +34,18 @@
     </nav>
 </header>
 
-<main id="main-content" tabindex="-1" th:fragment="main(content)" class="container page-container d-flex flex-column flex-grow-1 justify-content-center section-space">
+<main id="main-content" tabindex="-1" th:fragment="main(content)"
+      class="container page-container d-flex flex-column flex-grow-1 justify-content-center section-space">
     <th:block th:replace="${content}"></th:block>
 </main>
 
-<footer th:fragment="footer" class="border-top small text-body-secondary">
-    <div class="container page-container d-flex flex-wrap align-items-center justify-content-between column-gap-4 py-3 py-sm-4">
-        <span>© <span th:text="${#temporals.year(#temporals.createNow())}"></span> Joe Gallego</span>
-        <a class="py-2" href="https://github.com/gojoego">GitHub</a>
+<footer th:fragment="footer" class="site-footer border-top small">
+    <div class="container page-container d-flex flex-wrap align-items-center justify-content-between column-gap-4 py-3">
+        <span th:text="|© ${#temporals.year(#temporals.createNow())} Joe Gallego|"></span>
+        <div class="d-flex gap-4">
+            <a href="https://github.com/gojoego">GitHub</a>
+            <a href="https://www.linkedin.com/in/gallegojoe">LinkedIn</a>
+        </div>
     </div>
 </footer>
 </body>

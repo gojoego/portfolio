@@ -47,7 +47,8 @@ class ErrorPageTests {
                     .contains("<h1", ">" + heading + "</h1>", "<nav aria-label=\"Primary\"", "<footer")
                     .containsPattern("href=\"/css/app-[a-f0-9]{32}\\.css\"")
                     .containsPattern("<a [^>]*href=\"/\"[^>]*>Back to home</a>")
-                    .contains("aria-controls=\"primary-menu\"",
+                    .contains("href=\"https://github.com/gojoego\"", "href=\"https://www.linkedin.com/in/gallegojoe\"",
+                            "aria-controls=\"primary-menu\"",
                             "<script defer src=\"/vendor/bootstrap/bootstrap.bundle.min.js\"></script>")
                     .containsOnlyOnce("<script")
                     .doesNotContain(path, "private diagnostic", "IllegalStateException", "FailureController",

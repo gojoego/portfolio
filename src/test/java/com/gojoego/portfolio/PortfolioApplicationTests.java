@@ -2,6 +2,7 @@ package com.gojoego.portfolio;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Year;
 import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
@@ -155,6 +156,17 @@ class PortfolioApplicationTests {
         } else {
             assertThat(nav).containsOnlyOnce("aria-current=").contains("aria-current=\"page\">" + current + "</a>");
         }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/", "/about", "/projects/moriah", "/projects/painting-gallery"})
+    void footerShowsCurrentYearAndProfiles(String path, @Autowired MockMvc mvc) throws Exception {
+        String html = mvc.perform(get(path)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(html).containsOnlyOnce("<footer");
+        assertThat(html.substring(html.indexOf("<footer"), html.indexOf("</footer>")))
+                .contains("© " + Year.now() + " Joe Gallego",
+                        "href=\"https://github.com/gojoego\">GitHub</a>",
+                        "href=\"https://www.linkedin.com/in/gallegojoe\">LinkedIn</a>");
     }
 
     @Test

@@ -19,21 +19,23 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
 ./mvnw -version
 ```
 
-## Build the stylesheet
+## Build frontend assets
 
-From the root, install dependencies from the lockfile and compile minified CSS.
+From the root, install dependencies from the lockfile and build the local CSS, JavaScript and icons.
 
 ```bash
 npm ci
-npm run build:css
+npm run build:assets
 ```
 
-The [Tailwind CLI scripts](../package.json) scan Thymeleaf templates and compile
-[app.css](../src/main/css/app.css) to `src/main/resources/static/css/app.css`.
-The output is ignored by Git. Maven copies resources without invoking npm,
-so rebuild CSS before packaging after template or style changes.
+The [asset build](../scripts/build-assets.mjs) appends the theme to the
+official Bootstrap CSS in `src/main/resources/static/css/app.css`. Edit
+[app.css](../src/main/css/app.css) for palette tokens, Bootstrap variables,
+component overrides and shared layout rules. The bundle and SVGs go under
+`src/main/resources/static/vendor/bootstrap/`. Git ignores both outputs.
+Maven packages existing resources, so rebuild after theme or dependency edits.
 
-For local edits, run `npm run watch:css` in one terminal and start Spring Boot
+For local edits, run `npm run watch:assets` in one terminal and start Spring Boot
 in another with `./mvnw spring-boot:run -Dspring-boot.run.addResources=true`.
 Refresh the browser after each rebuild. Stop the watcher before a production build.
 
@@ -114,7 +116,7 @@ edit applied migrations. See [architecture](architecture.md) for schema validati
 
 [CI](../.github/workflows/ci.yml) runs on PRs targeting `main` and pushes to
 `main`. The **Build and test** job selects Temurin 21 on Ubuntu, sets up Node.js 24,
-caches npm and Maven downloads, runs `npm ci` and `npm run build:css`, then runs the full wrapper command above. A failed command fails
+caches npm and Maven downloads, runs `npm ci` and `npm run build:assets`, then runs the full wrapper command above. A failed command fails
 the job. It has read-only repository access and a 15-minute timeout.
 
 GitHub's active rules require a PR, resolved review threads and a passing

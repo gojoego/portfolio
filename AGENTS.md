@@ -6,7 +6,7 @@
 
 This repository contains a full-stack portfolio application built with Java and Spring Boot.
 
-The application is designed as a server-rendered web application using Thymeleaf and Tailwind CSS.
+The application is designed as a server-rendered web application using Thymeleaf and Bootstrap 5.
 
 Primary objectives:
 
@@ -27,7 +27,7 @@ The application follows a modular monolithic architecture. Do not introduce micr
 | Framework | Spring Boot |
 | Web | Spring MVC |
 | Templates | Thymeleaf |
-| Styling | Tailwind CSS |
+| Styling | Bootstrap 5 |
 | Data Access | Spring Data JPA |
 | ORM | Hibernate |
 | Database | PostgreSQL |
@@ -195,8 +195,8 @@ Use environment variables for database configuration.
 ## 8. Frontend Standards
 
 - Use Thymeleaf for server-side HTML rendering.
-- Edit Tailwind tokens in `src/main/css/app.css` and use complete class names in Thymeleaf templates.
-- Run `npm ci` on setup and `npm run build:css` before packaging. Keep generated CSS out of Git.
+- Edit theme tokens and component overrides in `src/main/css/app.css`. Use Bootstrap classes in Thymeleaf templates.
+- Run `npm ci` on setup and `npm run build:assets` before packaging. Keep generated CSS, scripts and SVGs out of Git.
 - Follow semantic HTML practices.
 - Prioritize responsive layouts.
 - Maintain keyboard accessibility.
@@ -210,11 +210,11 @@ Use environment variables for database configuration.
 
 The portfolio should follow a dark, minimalist, editorial aesthetic.
 
-- Near-black backgrounds.
-- Charcoal surfaces.
-- Off-white primary typography.
-- Teal/blue accents.
-- Spacious layouts and clear visual hierarchy.
+- Dark navy backgrounds.
+- Rounded navy and charcoal surfaces with subtle borders.
+- Off-white and lavender typography.
+- Purple and indigo accents.
+- Compact responsive layouts and clear visual hierarchy.
 - Subtle animations and transitions.
 - Avoid unnecessary decorative graphics and stock imagery.
 

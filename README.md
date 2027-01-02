@@ -137,7 +137,7 @@ Application availability:
 http://localhost:8080
 ```
 
-The homepage introduces Joe Gallego and links to two featured projects. `GET /health` returns `UP` when the application responds. It does not check database connectivity.
+The homepage introduces Joe Gallego, highlights his engineering skills and features three projects. `GET /health` returns `UP` when the application responds. It does not check database connectivity.
 
 ## Configuration
 

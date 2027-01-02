@@ -45,8 +45,10 @@ flowchart LR
 ```
 
 - `GET /` returns the view name `home`. Thymeleaf renders
-  [home.html](../src/main/resources/templates/home.html) with an introduction and two
-  featured projects using the [shared layout](../src/main/resources/templates/layout.html).
+  [home.html](../src/main/resources/templates/home.html) with an introduction, technology
+  highlights and three project cards using the [shared layout](../src/main/resources/templates/layout.html).
+  Moriah and Painting Gallery link to case studies and live sites. Automated Bill Pay
+  has a description and technology badges only.
   Spring MVC rewrites the shared
   Thymeleaf link to `/css/app-<content-hash>.css`, including on error pages.
   Browsers can cache this version for a year (`public, immutable`). The original

@@ -120,23 +120,34 @@ class PortfolioApplicationTests {
                 .andExpect(status().isOk())
                 .andExpect(view().name("home"))
                 .andReturn().getResponse().getContentAsString();
-        assertThat(html).containsOnlyOnce("<h1").contains("FULL-STACK SOFTWARE ENGINEER", "Joe Gallego.</span>",
-                "web apps and APIs backed by PostgreSQL", "DevOps", "id=\"projects\"");
+        assertThat(html).containsOnlyOnce("<h1").contains("id=\"projects\"");
         String hero = html.substring(html.indexOf("<section"), html.indexOf("</section>"));
-        assertThat(hero).contains("href=\"/#projects\"", "Explore My Work", "href=\"https://github.com/gojoego\"",
-                "Technology highlights", ">Java</li>", ">Spring Boot</li>", ">Docker</li>", ">AWS</li>");
+        assertThat(hero).contains("Hi, I’m <span>Joe Gallego</span>", "Full-stack software engineer",
+                "web apps, APIs and cloud automation", "href=\"/#projects\"", "Explore My Work",
+                "href=\"https://github.com/gojoego\"", "href=\"https://www.linkedin.com/in/gallegojoe\"");
     }
 
-    @Test
-    void homepageFeaturesBothProjects(@Autowired MockMvc mvc) throws Exception {
-        mvc.perform(get("/"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("The Moriah Project")))
-                .andExpect(content().string(containsString("href=\"https://www.moriahproject.org\"")))
-                .andExpect(content().string(containsString("href=\"/projects/moriah\"")))
-                .andExpect(content().string(containsString("href=\"/projects/painting-gallery\"")))
-                .andExpect(content().string(containsString("Painting Gallery")))
-                .andExpect(content().string(containsString("href=\"https://dianagallego.com\"")));
+    @ParameterizedTest
+    @CsvSource({
+            "The Moriah Project, write tributes, PostgreSQL, /projects/moriah, https://www.moriahproject.org",
+            "Painting Gallery, update paintings, Neon, /projects/painting-gallery, https://dianagallego.com",
+            "Automated Bill Pay, routes bills for approval, Stagehand,,"
+    })
+    void homepageFeaturesVerifiedProjects(String title, String description, String technology,
+                                          String caseStudy, String site, @Autowired MockMvc mvc) throws Exception {
+        String html = mvc.perform(get("/")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(html).contains("Featured Projects");
+        var cards = Pattern.compile("(?s)<article .*?</article>").matcher(html).results()
+                .map(match -> match.group()).toList();
+        assertThat(cards).hasSize(3).filteredOn(card -> card.contains(">" + title + "</h3>"))
+                .singleElement().satisfies(card -> {
+                    assertThat(card).contains(description, "class=\"badge rounded-pill\">" + technology + "</li>");
+                    if (caseStudy == null) {
+                        assertThat(card).doesNotContain("<a ");
+                    } else {
+                        assertThat(card).contains("href=\"" + caseStudy + "\"", "href=\"" + site + "\"");
+                    }
+                });
     }
 
     @ParameterizedTest
@@ -176,7 +187,7 @@ class PortfolioApplicationTests {
     void homepageIncludesMetadataAndSharedLayout(@Autowired MockMvc mvc) throws Exception {
         String html = mvc.perform(get("/")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         String title = "Joe Gallego | Full-Stack Software Engineer";
-        String description = "Explore Joe Gallego’s full-stack projects";
+        String description = "Joe Gallego builds full-stack web applications";
         assertThat(html).contains("<title>" + title + "</title>", "name=\"description\" content=\"" + description,
                 "property=\"og:title\" content=\"" + title + "\"", "property=\"og:description\" content=\"" + description,
                 "property=\"og:type\" content=\"website\"", "<nav aria-label=\"Primary\"", "<footer");

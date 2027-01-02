@@ -4,7 +4,7 @@
 
 Install Git, a Java 21 JDK, Node.js 24 and npm 11. The [wrapper](../.mvn/wrapper/maven-wrapper.properties)
 downloads Maven 3.10.3 on first use. Allow network access for Maven and its
-dependencies. The default application and tests need no PostgreSQL server.
+dependencies. The default application and `./mvnw test` need neither Docker nor PostgreSQL.
 
 ```bash
 git clone https://github.com/gojoego/portfolio.git
@@ -58,7 +58,20 @@ The [MockMvc tests](../src/test/java/com/gojoego/portfolio/PortfolioApplicationT
 cover public routes, headers and stylesheet versioning. The
 [error page tests](../src/test/java/com/gojoego/portfolio/ErrorPageTests.java)
 start an embedded server on a random port to check error dispatch. Both use
-the `test` profile. PostgreSQL coverage is [future work](decisions/0005-testing.md).
+the `test` profile.
+
+### Database integration tests
+
+Start Docker before running `./mvnw clean verify`. Maven Failsafe runs
+[PostgreSqlIT](../src/test/java/com/gojoego/portfolio/PostgreSqlIT.java)
+with the `db` profile. Testcontainers supplies a disposable `postgres:17`
+database and connection settings, then removes the container. No local database
+credentials are needed. Allow image downloads on the first run. An unavailable
+Docker daemon fails verification.
+
+The test-only `V0__verify_flyway.sql` runs a query through Flyway. The suite
+checks migration history, connectivity and rollback of a table creation through
+JPA. The packaged JAR excludes test resources.
 
 ### Optional PostgreSQL profile
 
@@ -72,7 +85,11 @@ before running the same startup command. Keep credentials out of Git and logs.
 | `DB_USERNAME` | Database user |
 | `DB_PASSWORD` | Database password |
 
-See [architecture](architecture.md) for the profile and schema behavior.
+See the [local setup](../README.md) for a shell example. Add domain migrations
+to [db/migration](../src/main/resources/db/migration/README.md) starting with
+`V1__description.sql`. Use the next version for each change. If Flyway fails,
+inspect the reported migration and database state before restarting. Never
+edit applied migrations. See [architecture](architecture.md) for schema validation.
 
 ## From task to pull request
 

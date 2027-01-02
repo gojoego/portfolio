@@ -53,13 +53,15 @@ classes, migration scripts or database-backed features yet.
 
 ## Package boundaries and future work
 
-Under `com.gojoego.portfolio`, only `controller` currently contains application
-behavior below the root package. The remaining packages contain only
-`package-info.java`. Their intended responsibilities are:
+Under `com.gojoego.portfolio`, controllers handle routes and the `config` package
+contains `SecurityHeadersFilter`. The filter sets CSP, MIME sniffing protection, referrer and
+permissions policies before serving pages and static resources. CSP allows
+same-origin resources and prevents framing. Configure HSTS at the production
+HTTPS boundary once hosting is established. Local development uses HTTP.
 
 | Package | Intended responsibility |
 | --- | --- |
-| `config` | Application configuration classes |
+| `config` | Application configuration and HTTP security headers |
 | `service` | Business rules and transaction boundaries |
 | `repository` | Spring Data persistence operations |
 | `model` | Entities and application data structures |

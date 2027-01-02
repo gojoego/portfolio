@@ -44,8 +44,8 @@ class ErrorPageTests {
 
             assertThat(response.statusCode()).isEqualTo(status);
             assertThat(response.body())
-                    .contains("<h1", ">" + heading + "</h1>", "<nav aria-label=\"Primary\"", "<footer",
-                            "href=\"/css/app.css\"")
+                    .contains("<h1", ">" + heading + "</h1>", "<nav aria-label=\"Primary\"", "<footer")
+                    .containsPattern("href=\"/css/app-[a-f0-9]{32}\\.css\"")
                     .containsPattern("<a [^>]*href=\"/\"[^>]*>Back to home</a>")
                     .doesNotContain(path, "private diagnostic", "IllegalStateException", "FailureController",
                             "<script", "<style", "style=");

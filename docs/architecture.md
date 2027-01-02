@@ -34,7 +34,13 @@ flowchart LR
 - `GET /` returns the view name `home`. Thymeleaf renders
   [home.html](../src/main/resources/templates/home.html) with an introduction and two
   featured projects using the [shared layout](../src/main/resources/templates/layout.html).
-  The browser loads `/css/app.css`, compiled separately by Tailwind CSS 4.3.5.
+  Tailwind CSS 4.3.5 compiles `/css/app.css`. Spring MVC rewrites the shared
+  Thymeleaf link to `/css/app-<content-hash>.css`, including on error pages.
+  Browsers can cache this version for a year (`public, immutable`). The original
+  URL requires revalidation (`no-cache`). Development and production use the same
+  policy. Spring recomputes the fingerprint so local watch builds take effect
+  on refresh when running with `-Dspring-boot.run.addResources=true`. Packaged
+  deployments need a rebuilt JAR to include changed CSS.
 - `GET /projects/moriah` renders the [Moriah case study](../src/main/resources/templates/projects/moriah.html)
   with the same shared layout. The content lives in the template.
 - `GET /health` uses `@ResponseBody` to write `UP` directly. This checks HTTP

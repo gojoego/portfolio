@@ -1,9 +1,22 @@
 # Portfolio architecture
 
-The gojoego LLC portfolio is a server-rendered Spring Boot application. Its modular
-monolith design keeps the web and persistence code in one Maven project and one
-executable JAR. Packages provide boundaries within the application. There are no
-separately deployed modules.
+The portfolio runs as one server-rendered Spring Boot application. The
+decisions below guide future work. The runtime sections describe what ships today.
+
+## Accepted direction
+
+| Decision | How it guides development |
+| --- | --- |
+| [Modular monolith](decisions/0001-modular-monolith.md) | Deploy one JAR and keep feature boundaries inside the application. |
+| [Java-first architecture](decisions/0002-java-first.md) | Use Java 21 and Spring MVC with Thymeleaf and Tailwind. |
+| [Package by feature](decisions/0003-package-by-feature.md) | Group related code as features grow. Inject dependencies through constructors. |
+| [Persistence](decisions/0004-persistence.md) | Use PostgreSQL, JPA and Flyway when features need durable data. |
+| [Testing](decisions/0005-testing.md) | Match test scope to the behavior being verified. |
+| [Dependency management](decisions/0006-dependency-management.md) | Prefer existing capabilities and Spring Boot’s managed versions. |
+
+For a data-backed request, a thin controller validates a request DTO and
+calls a service. The service applies business rules and coordinates repository
+operations within a transaction when needed. Keep entities out of web contracts.
 
 ## Runtime and build
 
@@ -24,9 +37,9 @@ and [ProjectController](../src/main/java/com/gojoego/portfolio/controller/Projec
 flowchart LR
     Client --> MVC[Spring MVC]
     MVC --> Home[HomeController]
-    Home -->|GET /| View[Thymeleaf]
+    Home -->|Home and About| View[Thymeleaf]
     MVC --> Project[ProjectController]
-    Project -->|GET /projects/moriah| View
+    Project -->|Both case studies| View
     View --> HTML[HTML response]
     Home -->|GET /health| Text[Plain text UP]
 ```
@@ -41,8 +54,9 @@ flowchart LR
   policy. Spring recomputes the fingerprint so local watch builds take effect
   on refresh when running with `-Dspring-boot.run.addResources=true`. Packaged
   deployments need a rebuilt JAR to include changed CSS.
-- `GET /projects/moriah` renders the [Moriah case study](../src/main/resources/templates/projects/moriah.html)
-  with the same shared layout. The content lives in the template.
+- `GET /about`, `GET /projects/moriah` and `GET /projects/painting-gallery`
+  render content from their own templates using the same layout. Spring Boot
+  also resolves custom HTML templates for 404 and 500 errors.
 - `GET /health` uses `@ResponseBody` to write `UP` directly. This checks HTTP
   responsiveness only. No route queries a database.
 
@@ -57,23 +71,20 @@ from the environment. Flyway owns schema migrations. Hibernate provides JPA
 mapping with schema generation disabled (`ddl-auto: none`). There are no entity
 classes, migration scripts or database-backed features yet.
 
-## Package boundaries and future work
+## Current packages and deployment
 
 Under `com.gojoego.portfolio`, controllers handle routes and the `config` package
-contains `SecurityHeadersFilter`. The filter sets CSP, MIME sniffing protection, referrer and
-permissions policies before serving pages and static resources. CSP allows
-same-origin resources and prevents framing. Configure HSTS at the production
+contains `StylesheetConfig` and `SecurityHeadersFilter`. The filter sets CSP,
+prevents MIME sniffing and sets referrer and permissions policies for pages
+and static resources. CSP allows same-origin resources and prevents framing.
+Configure HSTS at the production
 HTTPS boundary once hosting is established. Local development uses HTTP.
 
-| Package | Intended responsibility |
-| --- | --- |
-| `config` | Application configuration and HTTP security headers |
-| `service` | Business rules and transaction boundaries |
-| `repository` | Spring Data persistence operations |
-| `model` | Entities and application data structures |
-| `exception` | Application exceptions and shared error handling |
+The top-level `service`, `repository`, `model` and `exception` packages
+contain only package declarations. Feature packaging is a target for new
+work. Authentication, administrative tools and email notifications remain
+possible future capabilities.
 
-Persistent data is future work.
 The current CI workflow runs tests and packages the JAR without deploying it.
 
 See the [development workflow](development-workflow.md) and

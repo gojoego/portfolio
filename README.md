@@ -37,9 +37,9 @@ Spring Boot Application
    |
    +-- Thymeleaf (Views)
    |
-   +-- Service Layer
+   +-- Service layer (planned)
    |
-   +-- Spring Data JPA
+   +-- Spring Data JPA (db profile)
             |
             v
       PostgreSQL
@@ -49,7 +49,7 @@ Spring Boot Application
 
 - Server-side rendering with Thymeleaf.
 - Separation of controllers, services, and repositories.
-- Database-backed content management.
+- Database-backed content management is planned.
 - Schema versioning through Flyway.
 - Environment-based configuration.
 - Minimal dependencies and infrastructure.
@@ -124,7 +124,7 @@ Run tests:
 ./mvnw test
 ```
 
-Build and verify:
+Build and verify with Docker running for the PostgreSQL integration tests:
 
 ```bash
 ./mvnw clean verify
@@ -140,13 +140,27 @@ The homepage introduces Joe Gallego and links to two featured projects. `GET /he
 
 ## Configuration
 
-By default the application starts without a database. To enable PostgreSQL, set
-`SPRING_PROFILES_ACTIVE=db` and supply `DB_URL` (a PostgreSQL JDBC URL),
-`DB_USERNAME`, and `DB_PASSWORD` through the environment before starting the app.
-See `src/main/resources/application.yml`. Flyway manages schema changes and Hibernate
-schema generation is disabled.
+### Optional local PostgreSQL
 
-Sensitive values must never be committed to source control.
+The default profile serves the public pages without PostgreSQL. To exercise
+persistence, provision a local PostgreSQL database named `portfolio` and a
+dedicated login with permission to create objects in its schema. In zsh:
+
+```zsh
+export DB_URL=jdbc:postgresql://localhost:5432/portfolio
+read "DB_USERNAME?Local database user: "
+read -s "DB_PASSWORD?Local database password: "
+echo
+export DB_USERNAME DB_PASSWORD
+SPRING_PROFILES_ACTIVE=db ./mvnw spring-boot:run
+unset DB_USERNAME DB_PASSWORD DB_URL
+```
+
+The [environment example](.env.example) lists the settings. Spring Boot reads
+exported variables. Keep passwords out of JDBC URLs and source control.
+For production, supply a separate database URL with TLS and inject credentials
+from Google Secret Manager. See the [database workflow](docs/development-workflow.md)
+for migrations and disposable test databases.
 
 ## Testing Strategy
 
@@ -168,7 +182,7 @@ The planned production infrastructure includes:
 
 ## Development Status
 
-The foundation includes a server-rendered homepage and a health endpoint. The Moriah Project has a [case study](src/main/resources/templates/projects/moriah.html) at `/projects/moriah`. Entities and database migrations are pending.
+The foundation includes a server-rendered homepage and a health endpoint. The Moriah Project has a [case study](src/main/resources/templates/projects/moriah.html) at `/projects/moriah`. The optional database profile initializes Flyway and JPA. Domain entities and migrations are pending.
 
 ## License
 

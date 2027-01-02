@@ -66,10 +66,20 @@ flowchart LR
 `portfolio`. Without the `db` profile, Spring Boot skips data source
 auto-configuration. The application can start without PostgreSQL.
 
-With `db` active, the data source reads `DB_URL`, `DB_USERNAME` and `DB_PASSWORD`
-from the environment. Flyway owns schema migrations. Hibernate provides JPA
-mapping with schema generation disabled (`ddl-auto: none`). There are no entity
-classes, migration scripts or database-backed features yet.
+With `db` active, [DatabaseConfig](../src/main/java/com/gojoego/portfolio/config/DatabaseConfig.java)
+checks that `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` are present and nonblank
+before connecting. Spring Boot configures a shared HikariCP data source with
+default pooling and timeouts. Hibernate detects PostgreSQL from JDBC metadata.
+
+Flyway initializes schema history and applies migrations before JPA starts.
+Migration failures stop startup. Hibernate validates mappings (`ddl-auto: validate`)
+without changing the schema. Open Session in View is disabled. Spring’s JPA
+transaction manager supports future service-level transactions.
+
+There are no domain migrations, mapped entities or repository interfaces yet.
+The [PostgreSQL integration test](../src/test/java/com/gojoego/portfolio/PostgreSqlIT.java)
+exercises Flyway and transactional SQL through JPA on a disposable database.
+Public pages and `/health` remain independent of database queries.
 
 ## Current packages and deployment
 
